@@ -1,0 +1,282 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #2d1720;
+  background: #f8f3f4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.app {
+  max-width: 520px;
+  min-height: 100vh;
+  margin: auto;
+  background: #fbf8f8;
+  padding-bottom: 90px;
+}
+
+.topbar {
+  height: 78px;
+  background: #4a1028;
+  color: white;
+  display: flex;
+  align-items: center;
+  padding: 0 22px;
+  gap: 12px;
+}
+
+.logo {
+  width: 42px;
+  height: 42px;
+  border: 1px solid #d6a8b8;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: 'Playfair Display';
+}
+
+.brand {
+  font-family: 'Playfair Display';
+  font-size: 21px;
+}
+
+.subtitle {
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: #dcb9c6;
+  margin-top: 3px;
+}
+
+.sparkle {
+  margin-left: auto;
+  color: #e4bdc9;
+}
+
+main {
+  padding: 25px 20px;
+}
+
+.hero {
+  background: linear-gradient(135deg, #4a1028, #762b48);
+  border-radius: 20px;
+  padding: 30px 24px;
+  color: white;
+  margin-bottom: 28px;
+}
+
+.hero h1 {
+  font: 600 36px 'Playfair Display';
+  line-height: 1.15;
+}
+
+.hero p {
+  color: #ead9df;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #a66a80;
+  font-weight: 700;
+}
+
+h1 {
+  font: 600 32px 'Playfair Display';
+}
+
+h2 {
+  font: 600 23px 'Playfair Display';
+}
+
+h3 {
+  font: 600 20px 'Playfair Display';
+}
+
+p {
+  line-height: 1.6;
+}
+
+.panel {
+  background: white;
+  border: 1px solid #eee4e8;
+  border-radius: 17px;
+  padding: 19px;
+  margin: 14px 0;
+  box-shadow: 0 5px 20px #48152a08;
+}
+
+button {
+  border: 0;
+  border-radius: 12px;
+  background: #a94c6b;
+  color: white;
+  padding: 13px 18px;
+  font: 600 14px 'DM Sans';
+  cursor: pointer;
+}
+
+.hero button {
+  background: #f4e5eb;
+  color: #51172e;
+}
+
+.form {
+  display: grid;
+  gap: 17px;
+}
+
+.form label {
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.form input,
+.form select {
+  width: 100%;
+  border: 1px solid #e8dce1;
+  background: #fcfafb;
+  padding: 13px;
+  border-radius: 10px;
+  color: #39212b;
+  font: 14px 'DM Sans';
+}
+
+.wide {
+  width: 100%;
+}
+
+.price {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 0;
+  border-bottom: 1px solid #f0e8eb;
+  font-size: 14px;
+}
+
+.price:last-child {
+  border: 0;
+}
+
+.price strong {
+  color: #9c3d5d;
+  white-space: nowrap;
+}
+
+.account {
+  text-align: center;
+  padding: 26px 18px;
+}
+
+.avatar {
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  margin: auto;
+  background: #f1e1e7;
+  color: #7a2c49;
+  display: grid;
+  place-items: center;
+  font-size: 25px;
+}
+
+.perks {
+  display: flex;
+  gap: 10px;
+  margin: 23px 0;
+}
+
+.perks > div {
+  flex: 1;
+  background: #fbf5f7;
+  border-radius: 12px;
+  padding: 13px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #963e5c;
+}
+
+.perks span {
+  font-size: 11px;
+  color: #927e86;
+}
+
+.perks strong {
+  color: #4a1028;
+}
+
+.muted {
+  color: #8b7b81;
+}
+
+.small {
+  font-size: 12px;
+}
+
+.outline {
+  background: white;
+  border: 1px solid #e6d5dc;
+  color: #69233e;
+}
+
+.notice {
+  background: #f1e1e7;
+  color: #63243d;
+  padding: 12px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  font-size: 13px;
+}
+
+.setup {
+  background: #fff1d9;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 11px;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(520px, 100%);
+  height: 72px;
+  background: white;
+  border-top: 1px solid #eee4e8;
+  display: flex;
+  justify-content: space-around;
+  padding: 8px 5px;
+  z-index: 5;
+}
+
+.bottom-nav button {
+  background: transparent;
+  color: #9a8990;
+  border-radius: 10px;
+  padding: 6px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+}
+
+.bottom-nav button.active {
+  color: #8e3152;
+  background: #f8eef2;
+}
