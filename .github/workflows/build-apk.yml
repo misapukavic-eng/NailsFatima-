@@ -12,7 +12,6 @@ permissions:
 
 jobs:
   build:
-    name: Create Android APK
     runs-on: ubuntu-latest
 
     steps:
@@ -32,6 +31,8 @@ jobs:
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
 
       - name: Install dependencies
         run: npm install
