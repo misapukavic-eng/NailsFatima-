@@ -46,7 +46,16 @@ jobs:
         run: npm run build
 
       - name: Create Android platform
-        run: npx cap add android
+        run: |
+          mkdir -p /tmp/firebase-config
+          if [ -f android/app/google-services.json ]; then
+            cp android/app/google-services.json /tmp/firebase-config/
+          fi
+          rm -rf android
+          npx cap add android
+          if [ -f /tmp/firebase-config/google-services.json ]; then
+            cp /tmp/firebase-config/google-services.json android/app/
+          fi
 
       - name: Sync Android platform
         run: npx cap sync android
