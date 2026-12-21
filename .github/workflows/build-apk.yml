@@ -48,22 +48,24 @@ jobs:
       - name: Create Android platform
         run: |
           mkdir -p /tmp/firebase-config
-          if [ -f android/app/google-services.json ]; then
-            cp android/app/google-services.json /tmp/firebase-config/
-          fi
+          test -s android/app/google-services.json
+          cp android/app/google-services.json /tmp/firebase-config/
           rm -rf android
           npx cap add android
-          if [ -f /tmp/firebase-config/google-services.json ]; then
-            cp /tmp/firebase-config/google-services.json android/app/
-          fi
+          cp /tmp/firebase-config/google-services.json android/app/google-services.json
 
       - name: Sync Android platform
         run: npx cap sync android
 
-      - name: Build APK
+      - name: Get SHA-1 certificate
         run: |
           cd android
           chmod +x gradlew
+          ./gradlew signingReport
+
+      - name: Build APK
+        run: |
+          cd android
           ./gradlew assembleDebug
 
       - name: Upload APK
