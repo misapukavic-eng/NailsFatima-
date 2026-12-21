@@ -57,11 +57,15 @@ jobs:
       - name: Sync Android platform
         run: npx cap sync android
 
-      - name: Get SHA-1 certificate
+      - name: Show SHA-1 clearly
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew signingReport
+          ./gradlew signingReport > signing-report.txt
+          echo "## SHA-1 fingerprint" >> "$GITHUB_STEP_SUMMARY"
+          grep -A 6 "Variant: debug" signing-report.txt | grep "SHA1:" | tee sha1.txt
+          cat sha1.txt >> "$GITHUB_STEP_SUMMARY"
+          test -s sha1.txt
 
       - name: Build APK
         run: |
