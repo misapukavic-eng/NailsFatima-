@@ -1,45 +1,50 @@
+
 name: Build NailsFatima APK
 
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   build:
+    name: Build Android APK
     runs-on: ubuntu-latest
 
     steps:
-      - name: Get source code
+      - name: Download project
         uses: actions/checkout@v4
 
-      - name: Install Node.js
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 20
 
-      - name: Install Java
+      - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
 
-      - name: Install Android SDK
+      - name: Setup Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Install dependencies
+      - name: Install project dependencies
         run: npm install
 
-      - name: Add Capacitor
+      - name: Install Capacitor
         run: |
           npm install @capacitor/core@6.2.1 @capacitor/android@6.2.1
-          npm install -D @capacitor/cli@6.2.1
+          npm install --save-dev @capacitor/cli@6.2.1
 
-      - name: Build web app
+      - name: Build website
         run: npm run build
 
-      - name: Create Android project
+      - name: Create Android app
         run: npx cap add android
 
-      - name: Sync Android project
+      - name: Sync Android app
         run: npx cap sync android
 
       - name: Build APK
@@ -48,7 +53,7 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      - name: Save APK
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: NailsFatima-APK
