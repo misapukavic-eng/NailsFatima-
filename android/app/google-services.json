@@ -1,1 +1,39 @@
-
+{
+  "project_info": {
+    "project_number": "411331392823",
+    "project_id": "nailsfatima",
+    "storage_bucket": "nailsfatima.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:411331392823:android:54a0909560952dbc6e16b2",
+        "android_client_info": {
+          "package_name": "com.nailsfatima.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "411331392823-gskofqpm0rm0702nm51pmvu57tgpq7k2.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCWfKM5FPHtqaAaJxmoJ0_wBnCFOkuXB9Y"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "411331392823-gskofqpm0rm0702nm51pmvu57tgpq7k2.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
